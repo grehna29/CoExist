@@ -1,0 +1,31 @@
+package com.example.coexist.abuse;
+
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+import java.net.URL;
+
+public class AbuseReportLauncher extends Application {
+
+    @Override
+    public void start(Stage stage) throws Exception {
+        URL fxml = AbuseReportLauncher.class.getResource("abuse-report-view.fxml");
+        if (fxml == null) {
+            throw new IllegalStateException("FXML not found: /com/example/coexist/abuse-report-view.fxml");
+        }
+
+        FXMLLoader loader = new FXMLLoader(fxml);
+        Parent root = loader.load();
+        Scene scene = new Scene(root, 600, 500);
+        stage.setTitle("CoExist - Report Animal Abuse");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
